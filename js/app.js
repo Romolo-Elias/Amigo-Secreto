@@ -3,7 +3,14 @@ let listaDeAmigos = [];
 
 function adicionar(){
     let nomeDoAmigo = document.getElementById('nome-amigo').value;
-    listaDeAmigos.push(nomeDoAmigo)
+    nomeDoAmigo = nomeDoAmigo.toUpperCase()
+    if (nomeDoAmigo === ''){
+        alert('Insira um nome válido');
+    }else if(listaDeAmigos.includes(nomeDoAmigo)){
+        alert('Este nome já está na lista de sorteio'); 
+    }else{
+        listaDeAmigos.push(nomeDoAmigo);
+    }
 
     const exibirNomeAmigos = document.getElementById('lista-amigos');
     exibirNomeAmigos.textContent = listaDeAmigos;
@@ -12,18 +19,20 @@ function adicionar(){
 }
 
 function sortear(){
-    embaralha(listaDeAmigos);
-    const listaSorteados = document.getElementById('lista-sorteio');
+    if (listaDeAmigos.length < 4){
+        alert('Para realizar o sorteio, é necessário 4 participantes')
+    }else{
+        embaralha(listaDeAmigos);
+        const listaSorteados = document.getElementById('lista-sorteio');
 
-    for (let i = 0; i < listaDeAmigos.length; i ++ ){
+        for (let i = 0; i < listaDeAmigos.length; i ++ ){
 
-        if (i == listaDeAmigos.length -1){
-            listaSorteados.innerHTML = listaSorteados.innerHTML + listaDeAmigos[i] + '-->' + listaDeAmigos[0] + '<br>';
-        }else{
-            listaSorteados.innerHTML = listaSorteados.innerHTML + listaDeAmigos[i] + '-->' + listaDeAmigos[i + 1] + '<br>';
-        }
-       
-
+            if (i == listaDeAmigos.length -1){
+                listaSorteados.innerHTML = listaSorteados.innerHTML + listaDeAmigos[i] + '-->' + listaDeAmigos[0] + '<br>';
+            }else{
+                listaSorteados.innerHTML = listaSorteados.innerHTML + listaDeAmigos[i] + '-->' + listaDeAmigos[i + 1] + '<br>';
+            }
+    }
     }
     
 }
